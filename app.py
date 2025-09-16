@@ -29,7 +29,7 @@ def about():
 
 @app.route("/Contact")
 def contact():
-    return redirect ("contact.html")
+    return render_template("contact.html")
 
 @app.route("/display")
 def display():
@@ -57,6 +57,8 @@ def update(sno):
         return redirect("/")
     employee=Employee.query.filter_by(sno=sno).first()
     return render_template("update.html", employee=employee)
+
+# this is comment
 
 if __name__ == "__main__":
     app.run(debug=True)
